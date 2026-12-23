@@ -25,7 +25,7 @@ async function createInteraction(body) {
       "x-goog-api-key": env.geminiApiKey
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60000)
+    signal: AbortSignal.timeout(180000)
   });
   const result = await response.json();
 
@@ -189,6 +189,7 @@ export async function reviewPullRequestDiff({ diff, changedLines, job, onUsage }
     interaction = await createInteraction({
       model: env.geminiModel,
       previous_interaction_id: interaction.id,
+      system_instruction: reviewSystemInstruction,
       input: results,
       tools: reviewTools
     });

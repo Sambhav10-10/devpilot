@@ -30,9 +30,17 @@ export const reviewResponseSchema = {
 
 export function validateReviewOutput(responseText, changedLines) {
   let output;
+
+  const cleanedText = responseText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "")
+    .trim();
+
   try {
-    output = JSON.parse(responseText);
-  } catch {
+    output = JSON.parse(cleanedText);
+  } catch (error) {
+    console.error("JSON parse error:", error.message);
     throw new Error("Gemini returned invalid JSON.");
   }
 
